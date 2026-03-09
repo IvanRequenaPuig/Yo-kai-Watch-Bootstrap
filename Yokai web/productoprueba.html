@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yokai Watch - Tienda</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <style>
+    .product-card { margin-top: 20px; }
+    .product-image { width: 100%; max-width: 400px; border-radius: 5px; }
+    
+    /* Estilos del Carrito en el Nav */
+    #cart-button {
+      position: relative;
+      background: none;
+      border: none;
+      color: #333; /* Color oscuro para que se vea sobre el blanco */
+      font-size: 1.2rem;
+      margin-left: 15px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+    #cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    /* Estilo del menú lateral del carrito */
+    .offcanvas-cart { width: 350px !important; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    /* Forzar fondo blanco en el nav si el CSS externo lo cambia */
+    #navbar {
+      background-color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" id="navbar">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <a class="navbar-brand" href="index.html" id="logo">
+        <img src="imagesconvertidas/logo Yokai.png" alt="Logo" width="80px">
+      </a>
+
+      <div class="collapse navbar-collapse" id="mynavbar">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Medalla Yokai</a>
+            <ul class="dropdown-menu" style="background-color: orange;">
+              <li><a class="dropdown-item" href="misterioso.html">Misterioso</a></li>
+              <li><a class="dropdown-item" href="robusto.html">Robusto</a></li>
+              <li><a class="dropdown-item" href="guapo.html">Guapo</a></li>
+              <li><a class="dropdown-item" href="amable.html">Amable</a></li>
+              <li><a class="dropdown-item" href="legendario.html">Legendario</a></li>
+              <li><a class="dropdown-item" href="valiente.html">Valiente</a></li>
+              <li><a class="dropdown-item" href="siniestro.html">Siniestro</a></li>
+              <li><a class="dropdown-item" href="oscuro.html">Oscuro</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallary">Galeria</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Sobre Yokai</a></li>
+          <li class="nav-item"><a class="nav-link" href="medallaYokai.html">Coleccion</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center">
+          <form class="d-flex">
+            <input class="form-control me-2" type="text" placeholder="Buscar">
+            <button class="btn btn-primary" type="button" style="background-color: orange; border: none; color: white;">Buscar</button>
+          </form>
+
+          <button id="cart-button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="offcanvasCart">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Mi Cesta</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cart-items-container">
+        <p class="text-center">Tu cesta está vacía</p>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold fs-5">
+        <span>Total:</span>
+        <span id="cart-total-price">0.00 €</span>
+      </div>
+      <button class="btn btn-primary w-100 mt-4" style="background-color: orange; border: none;">Tramitar Pedido</button>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <div class="row product-card">
+      <div class="col-md-6 text-center">
+        <img src="imagesconvertidas/yokai watch 3.jpg" alt="Yokai Watch 3" class="product-image">
+      </div>
+      <div class="col-md-6">
+        <h2>Yokai watch 3</h2>
+        <p class="text-danger fs-3">39.95 €</p>
+        <p>Impuestos incluidos</p>
+        <div class="mb-3">
+          <button class="btn btn-danger" onclick="addToCart('Yokai Watch 3', 39.95)">Añadir a la cesta</button>
+        </div>
+        <h5>Descripción</h5>
+        <p>Ideal videojuego para pasar el rato. Segunda mano. Se puede pagar en Paypal y Bizum.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <h2 class="text-center mb-4">También podría gustarte</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <div class="col">
+        <div class="card h-100 text-center shadow-sm">
+          <img src="imagesconvertidas/yokai 3ds.jpg" class="card-img-top" alt="Yokai Watch">
+          <div class="card-body">
+            <h5 class="card-title">Yokai Watch</h5>
+            <p class="card-text text-danger fs-5">19.95 €</p>
+            <button class="btn btn-sm btn-outline-danger" onclick="addToCart('Yokai Watch', 19.95)">Añadir</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 text-center shadow-sm">
+          <img src="imagesconvertidas/yokai watch 2.jpg" class="card-img-top" alt="Yokai Watch 2">
+          <div class="card-body">
+            <h5 class="card-title">Yokai Watch 2</h5>
+            <p class="card-text text-danger fs-5">26.95 €</p>
+            <button class="btn btn-sm btn-outline-danger" onclick="addToCart('Yokai Watch 2', 26.95)">Añadir</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 text-center shadow-sm">
+          <img src="imagesconvertidas/ter.jpg" class="card-img-top" alt="Inazuma Eleven">
+          <div class="card-body">
+            <h5 class="card-title">Inazuma Eleven</h5>
+            <p class="card-text text-danger fs-5">15.95 €</p>
+            <button class="btn btn-sm btn-outline-danger" onclick="addToCart('Inazuma Eleven', 15.95)">Añadir</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 text-center shadow-sm">
+          <img src="imagesconvertidas/LOCURA.jpg" class="card-img-top" alt="Inazuma Eleven 3">
+          <div class="card-body">
+            <h5 class="card-title">Inazuma Eleven 3</h5>
+            <p class="card-text text-danger fs-5">40.95 €</p>
+            <button class="btn btn-sm btn-outline-danger" onclick="addToCart('Inazuma Eleven 3', 40.95)">Añadir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+
+  <script>
+    let cart = [];
+    let totalItems = 0;
+    let totalPrice = 0;
+
+    function addToCart(name, price) {
+      const existingProduct = cart.find(item => item.name === name);
+      if (existingProduct) {
+        existingProduct.quantity += 1;
+      } else {
+        cart.push({ name: name, price: price, quantity: 1 });
+      }
+      totalItems += 1;
+      totalPrice += price;
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').innerText = totalItems;
+      document.getElementById('cart-total-price').innerText = totalPrice.toFixed(2) + " €";
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-center">Tu cesta está vacía</p>';
+      } else {
+        container.innerHTML = '';
+        cart.forEach(item => {
+          container.innerHTML += `
+            <div class="cart-item">
+              <div>
+                <span class="fw-bold">${item.name}</span><br>
+                <small>Cant: ${item.quantity} x ${item.price}€</small>
+              </div>
+              <span class="text-danger fw-bold">${(item.quantity * item.price).toFixed(2)}€</span>
+            </div>
+          `;
+        });
+      }
+    }
+  </script>
+</body>
+</html>

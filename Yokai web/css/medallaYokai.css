@@ -1,0 +1,38 @@
+#pok{
+    margin-top: 100px;
+    font-family: 'Roboto Slab', serif;
+}
+#pok h1{
+    text-align: center;
+    font-weight: bold;
+    font-family: 'Dancing Script', cursive;
+    border-bottom: 2px solid white;
+    text-shadow: 1px 1px 1px black;
+}
+#pok .card{
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+#pok .card:hover{
+    background-color: white;
+}
+#pok .card h3{
+    font-weight: bold;
+    text-shadow: 0px 0px 1px black;
+}
+#pok .card h5 span{
+    color: black;
+    float: right;
+}
+
+#pok .card img{
+    transition: 0.3s all ease-in-out;
+}
+
+#pok .card img:hover{
+    transform: rotate(180deg);
+}
+
+#pok .card img:not(:hover){
+    transform: rotate(0deg);
+}
